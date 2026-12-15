@@ -7,8 +7,8 @@ open scoped BigOperators ComplexConjugate
 Metric properties of polynomials, J. Analyse Math. 6 (1958), 125–148,
 印刷页 134，第三题第二问。根心圆盘与指数界的思路按简报归功于 Geng–Qiu 推论 2.4。
 固定形式化参考为 Kitamura 的 Erdos1039.lean。
-https://github.com/KitaKen1/erdos1039-lean/blob/9ae46727eef654665a51e8341961feb0127a2a44/Erdos1039.lean#L6205-L6213
-https://github.com/KitaKen1/erdos1039-lean/blob/9ae46727eef654665a51e8341961feb0127a2a44/Erdos1039.lean#L6423-L6445
+https://github.com/KitaKen1/erdos1039-lean/blob/9ae46727eef654665a51e8341961feb0127a2a44/Erdos1039.lean (lines 6205 to 6213)
+https://github.com/KitaKen1/erdos1039-lean/blob/9ae46727eef654665a51e8341961feb0127a2a44/Erdos1039.lean (lines 6423 to 6445)
 -/
 
 /-- The logarithmic series expresses the negative logarithm of this product
