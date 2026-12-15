@@ -123,8 +123,12 @@ private theorem erdos1039_displacement_product {n : ℕ} {r : ℝ} (hr : 0 < r)
         rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, ← Complex.ofReal_one,
           ← Complex.ofReal_sub, Complex.norm_of_nonneg hnn]
       have hle : A i i ≤ B i i := by
-        simp only [A, B, if_pos rfl, hdiag]
-        linarith [hw i, hslack i]
+        change ‖w i - a i‖ ≤ (if i = i then (1 / 2 : ℝ) else 1) * (R * K i i)
+        rw [if_pos (show i = i from rfl), hdiag]
+        calc
+          ‖w i - a i‖ ≤ r := hw i
+          _ = (1 / 2 : ℝ) * (2 * r) := by ring
+          _ ≤ _ := mul_le_mul_of_nonneg_left (hslack i) (by norm_num)
       simpa only [pow_two] using pow_le_pow_left₀ (norm_nonneg (w i - a i)) hle 2
     · simp only [B, if_neg hij, one_mul]
       have hds : ‖d i + d j‖ ≤ r := (norm_add_le _ _).trans (by linarith [hd i, hd j])
@@ -142,9 +146,10 @@ private theorem erdos1039_displacement_product {n : ℕ} {r : ℝ} (hr : 0 < r)
           dsimp only [d, m]
           ring
         _ ≤ ‖d i + d j‖ ^ 2 + ‖m i - m j‖ ^ 2 := by
-          simpa only [norm_pow] using norm_sub_le ((d i + d j) ^ 2) ((m i - m j) ^ 2)
+          simpa only [pow_two, norm_mul] using
+            norm_sub_le ((d i + d j) ^ (2 : ℕ)) ((m i - m j) ^ (2 : ℕ))
         _ ≤ r ^ 2 + ‖m i - m j‖ ^ 2 :=
-          add_le_add_right (pow_le_pow_left₀ (norm_nonneg _) hds 2) _
+          add_le_add (pow_le_pow_left₀ (norm_nonneg _) hds 2) le_rfl
         _ ≤ (R * K i j) ^ 2 := by
           simp only [hdiff, mul_pow, show K i j ^ 2 = _ from erdos1039_kernel_sq (z i) (z j)]
           nlinarith only [hgap, sq_nonneg r]
@@ -171,7 +176,8 @@ private theorem erdos1039_displacement_product {n : ℕ} {r : ℝ} (hr : 0 < r)
       rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib]
       rw [Fintype.prod_ite_eq' i (fun _ => (1 / 2 : ℝ))]
       simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin, mul_assoc]
-    simp only [hrow, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    simp only [hrow, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
+      Fintype.card_fin, mul_pow]
   change (∏ i, ∏ j, A i j) ≤ ((1 / 2 : ℝ) * R ^ n) ^ n
   exact hprod.trans (hB.le.trans (mul_le_of_le_one_right (by positivity)
     (erdos1039_kernel_product z hz)))
